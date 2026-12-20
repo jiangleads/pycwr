@@ -139,3 +139,34 @@ Project development plan
 - [ ] Radar quantitative precipitation estimation algorithm support
 - [ ] Radar extrapolation algorithm support
 - [ ] Radar quantitative precipitation forecast  algorithm support
+
+<!-- local-audit:2026-12-20:start -->
+
+## 仓库说明与审计记录
+
+### 用途
+
+中国天气雷达数据读取、质量控制、网格插值与可视化的 Python 库副本；有中英文原说明。
+
+### 主要入口
+
+- `setup.py`、`pycwr/io`、`pycwr/core/RadarGridC.pyx`、`test`。
+- 安装和示例涉及 NumPy、Cython、Cartopy 等；本次没有编译 Cython 扩展或运行测试脚本。
+
+### 已核对的范围
+
+- 基准提交：`b2236819c79f`。Python 3.12 语法 59 个文件；Pyflakes 59 个文件；Shell 语法 1 个文件；ShellCheck 1 个文件；配置/Notebook 文本解析 6 个文件。
+- 执行的是只读静态检查，不是集成测试；未执行此仓库的脚本、联网下载或科研计算。
+
+### 发现与限制
+
+- 在上述覆盖范围内，未确认新的失败项；不等于代码可运行或算法正确。
+
+**依赖或待复核**
+- `pycwr/configure/pyart_config.py:81`：旧配置加载的异常回退使用 imp；Python 3.12 下仅当触及该分支才有兼容性问题，默认配置未做动态导入测试。
+
+### 建议的下一步
+
+用已知小雷达文件矩阵做读入、元数据及插值回归；另测 Python 3.12 下的自定义 Py-ART 配置加载路径。
+
+<!-- local-audit:2026-12-20:end -->
